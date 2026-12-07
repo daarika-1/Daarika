@@ -766,3 +766,14 @@ p {
     width: min(360px, 100%);
   }
 }
+
+/* ---------- Writing subsections ---------- */
+.post-group { margin-top: 26px; }
+.post-group + .post-group { padding-top: 18px; border-top: 1px dashed var(--border); }
+.sub-title { margin-bottom: 4px; }
+.sub-note { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+.sub-desc { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); max-width: 70ch; }
+.subscribe { margin-top: 26px; }
+.meta-plain { border-bottom: none; }
+.card a, .post a { color: var(--jade-ink); }
+.contact-list { list-style: none; padding-left: 0; }
