@@ -74,15 +74,22 @@
     });
   });
 
-  /* ---------- Blog tabs ---------- */
+  /* ---------- Writing tabs (one tab strip per subsection) ---------- */
 
-  const tabList = document.querySelector('.blog-tabs');
-  const tabGlider = tabList ? tabList.querySelector('.tab-glider') : null;
-  const blogTabs = Array.from(document.querySelectorAll('.blog-tab'));
-  const blogPosts = Array.from(document.querySelectorAll('#blog .post'));
+  // Each .post-group holds its own .blog-tabs strip and its own .post articles.
+  const tabGroups = Array.from(document.querySelectorAll('.blog-tabs')).map(tabList => {
+    const scope = tabList.closest('.post-group') || tabList.parentElement;
+    return {
+      tabList,
+      glider: tabList.querySelector('.tab-glider'),
+      tabs: Array.from(tabList.querySelectorAll('.blog-tab')),
+      posts: Array.from(scope.querySelectorAll('.post'))
+    };
+  });
+  const blogTabs = tabGroups.flatMap(g => g.tabs);
 
-  function setActivePost(postId, focusTab = false) {
-    blogTabs.forEach(tab => {
+  function setActivePost(group, postId, focusTab = false) {
+    group.tabs.forEach(tab => {
       const isActive = tab.dataset.post === postId;
       tab.classList.toggle('is-active', isActive);
       tab.setAttribute('aria-selected', String(isActive));
@@ -90,29 +97,41 @@
       if (isActive && focusTab) tab.focus();
     });
 
-    blogPosts.forEach(post => {
+    group.posts.forEach(post => {
       const isActive = post.id === postId;
       post.classList.toggle('is-active', isActive);
       post.toggleAttribute('hidden', !isActive);
     });
 
-    moveGlider(tabGlider, blogTabs.find(t => t.dataset.post === postId), { horizontal: true });
+    moveGlider(group.glider, group.tabs.find(t => t.dataset.post === postId), { horizontal: true });
   }
 
-  blogTabs.forEach((tab, i) => {
-    trackSpotlight(tab);
-    tab.addEventListener('click', (e) => {
-      addRipple(tab, e);
-      setActivePost(tab.dataset.post);
+  tabGroups.forEach(group => {
+    group.tabs.forEach((tab, i) => {
+      trackSpotlight(tab);
+      tab.addEventListener('click', (e) => {
+        addRipple(tab, e);
+        setActivePost(group, tab.dataset.post);
+      });
+      // Roving focus with arrow keys, per the WAI-ARIA tabs pattern.
+      tab.addEventListener('keydown', (e) => {
+        const t = group.tabs;
+        let next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = t[(i + 1) % t.length];
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = t[(i - 1 + t.length) % t.length];
+        if (e.key === 'Home') next = t[0];
+        if (e.key === 'End') next = t[t.length - 1];
+        if (next) { e.preventDefault(); setActivePost(group, next.dataset.post, true); }
+      });
     });
-    // Roving focus with arrow keys, per the WAI-ARIA tabs pattern.
-    tab.addEventListener('keydown', (e) => {
-      let next = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = blogTabs[(i + 1) % blogTabs.length];
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = blogTabs[(i - 1 + blogTabs.length) % blogTabs.length];
-      if (e.key === 'Home') next = blogTabs[0];
-      if (e.key === 'End') next = blogTabs[blogTabs.length - 1];
-      if (next) { e.preventDefault(); setActivePost(next.dataset.post, true); }
+  });
+
+  // In-page links like <a data-goto="research"> switch sections.
+  document.querySelectorAll('[data-goto]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      if (!document.getElementById(a.dataset.goto)) return;
+      e.preventDefault();
+      setActive(a.dataset.goto);
     });
   });
 
@@ -123,15 +142,18 @@
 
   function layoutGliders() {
     const activeNav = navLinks.find(b => b.classList.contains('is-active'));
-    const activeTab = blogTabs.find(t => t.classList.contains('is-active'));
     if (activeNav) moveGlider(navGlider, activeNav, { sweep: false });
-    if (activeTab) moveGlider(tabGlider, activeTab, { horizontal: true, sweep: false });
+    tabGroups.forEach(g => {
+      const activeTab = g.tabs.find(t => t.classList.contains('is-active'));
+      if (activeTab) moveGlider(g.glider, activeTab, { horizontal: true, sweep: false });
+    });
   }
 
-  if (blogTabs.length && blogPosts.length) {
-    const activeTab = blogTabs.find(tab => tab.classList.contains('is-active')) || blogTabs[0];
-    setActivePost(activeTab.dataset.post);
-  }
+  tabGroups.forEach(g => {
+    if (!g.tabs.length || !g.posts.length) return;
+    const activeTab = g.tabs.find(tab => tab.classList.contains('is-active')) || g.tabs[0];
+    setActivePost(g, activeTab.dataset.post);
+  });
 
   if (startId) {
     // Position the gliders before they fade in so there's no jump on first paint.
@@ -140,7 +162,7 @@
     layoutGliders();
     requestAnimationFrame(() => {
       if (navGlider) navGlider.classList.add('is-ready');
-      if (tabGlider) tabGlider.classList.add('is-ready');
+      tabGroups.forEach(g => { if (g.glider) g.glider.classList.add('is-ready'); });
     });
   }
 
@@ -150,7 +172,7 @@
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(layoutGliders);
     if (nav) ro.observe(nav);
-    if (tabList) ro.observe(tabList);
+    tabGroups.forEach(g => ro.observe(g.tabList));
   }
 
   /* ---------- Footer year + last updated ---------- */
