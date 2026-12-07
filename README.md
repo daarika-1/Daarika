@@ -27,7 +27,6 @@ If you want the URL to be `https://<your-username>.github.io/`:
 - **Writing** (panel id `blog`) has three subsections, each a `<div class="post-group">`: Case & Couture, Dispatches, and The Devi Papers: Working Notes.
   - **Add a piece:** inside the right subsection, duplicate one `<button class="blog-tab">` and one `<article class="post">`, and give both a new matching id (`data-post`, `aria-controls`, `id`).
   - **Remove a piece:** delete its tab button and its article.
-- **Sight & Sound** is hidden. To show it, uncomment its nav button in the sidebar and its `<section>` in `index.html`.
 - Replace `assets/Daarika_Magesh_Resume.pdf` with an updated resume when needed (its LaTeX source is `assets/Daarika_Magesh_Resume.tex`).
 
 ## Theme colors
