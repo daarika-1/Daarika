@@ -768,12 +768,22 @@ p {
 }
 
 /* ---------- Writing subsections ---------- */
-.post-group { margin-top: 26px; }
-.post-group + .post-group { padding-top: 18px; border-top: 1px dashed var(--border); }
+/* Each subsection is a card; pieces inside sit as rows, like the Research page */
+.post-group .blog-tabs { margin-top: 4px; }
+.post-group .post {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(18, 37, 31, 0.12);
+  border-radius: 12px;
+  background: rgba(252, 250, 246, 0.55);
+  box-shadow: none;
+}
+.post-group .post h2 { font-size: 16px; margin: 0 0 6px; }
+.post-group .post p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
 .sub-title { margin-bottom: 4px; }
 .sub-note { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 6px; }
 .sub-desc { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); max-width: 70ch; }
-.subscribe { margin-top: 26px; }
+
 .meta-plain { border-bottom: none; }
 .card a, .post a { color: var(--jade-ink); }
 .contact-list { list-style: none; padding-left: 0; }
