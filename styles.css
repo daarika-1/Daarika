@@ -406,3 +406,27 @@ p { margin: 0; }
 }
 .hero-copy .star-lg { display: none; }
 .hero-copy::before { inset: 0 auto auto 30%; transform: translate(-50%, -18%); width: min(360px, 70%); opacity: 0.22; }
+
+/* =========================================================
+   Home: the rose painting as a rectangular border around the first screen
+   ========================================================= */
+#home > .band:first-child {
+  --frame: clamp(22px, 2.6vw, 38px);
+  background: url("assets/roses/rose-frame.jpg") center / cover no-repeat, var(--ink);
+}
+#home > .band:first-child::before {            /* sage panel inside the painted border */
+  inset: var(--frame); border: 0; background: var(--sand);
+  box-shadow: 0 0 0 1px rgba(31, 32, 30, 0.35);
+  z-index: 0;
+}
+#home > .band:first-child::after {             /* thin inner line */
+  inset: calc(var(--frame) + 8px); border: 1px solid var(--rule); z-index: 0;
+}
+#home > .band:first-child > .wrap { position: relative; z-index: 1; }
+#home > .band:first-child { padding-left: calc(var(--frame) + 12px); padding-right: calc(var(--frame) + 12px); padding-top: calc(var(--frame) + 36px); padding-bottom: calc(var(--frame) + 36px); }
+.hero-photo { max-height: calc(100svh - 65px - 2 * (var(--frame, 30px) + 36px) - 10px); }
+
+@media (max-width: 860px) {
+  #home > .band:first-child { --frame: 14px; }
+  #home > .band:first-child::after { inset: calc(var(--frame) + 6px); }
+}
