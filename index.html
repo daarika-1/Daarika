@@ -5,409 +5,413 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Daarika Magesh: law student at VIT Chennai writing on Indian law, intellectual property and cultural practice." />
   <title>Daarika Magesh</title>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="ambient" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
 
-  <aside class="sidebar" aria-label="Site navigation">
-    <div class="brand">
-      <div class="name">Daarika Magesh</div>
-      <div class="tag">B.A., LL.B. (Hons) Candidate, VIT Chennai</div>
+  <!-- The four-point star used across the site -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0 C12.9 7.6 16.4 11.1 24 12 C16.4 12.9 12.9 16.4 12 24 C11.1 16.4 7.6 12.9 0 12 C7.6 11.1 11.1 7.6 12 0 Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- ================= HEADER + MAIN TOGGLES ================= -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="logo" href="#home" data-goto="home" aria-label="Daarika Magesh, home">
+        <span class="logo-1">Daarika</span>
+        <span class="logo-2">Magesh</span>
+      </a>
+      <span class="masthead-rule" aria-hidden="true"></span>
+      <nav class="nav" aria-label="Sections">
+        <button class="toggle nav-link is-active" data-target="home" type="button"><span class="toggle-idx">01</span>Home</button>
+        <button class="toggle nav-link" data-target="blog" type="button"><span class="toggle-idx">02</span>Writing</button>
+        <button class="toggle nav-link" data-target="research" type="button"><span class="toggle-idx">03</span>Research</button>
+        <button class="toggle nav-link" data-target="cv" type="button"><span class="toggle-idx">04</span>CV</button>
+        <button class="toggle nav-link" data-target="contact" type="button"><span class="toggle-idx">05</span>Contact</button>
+      </nav>
     </div>
+  </header>
 
-    <nav class="nav" aria-label="Sections">
-      <span class="nav-glider" aria-hidden="true"></span>
-      <button class="nav-link is-active" data-target="home" type="button">
-        <span class="nav-idx" aria-hidden="true">01</span>
-        <span class="nav-label">Home</span>
-        <span class="nav-arrow" aria-hidden="true">→</span>
-      </button>
-      <button class="nav-link" data-target="blog" type="button">
-        <span class="nav-idx" aria-hidden="true">02</span>
-        <span class="nav-label">Writing</span>
-        <span class="nav-arrow" aria-hidden="true">→</span>
-      </button>
-      <button class="nav-link" data-target="research" type="button">
-        <span class="nav-idx" aria-hidden="true">03</span>
-        <span class="nav-label">Research</span>
-        <span class="nav-arrow" aria-hidden="true">→</span>
-      </button>
-      <button class="nav-link" data-target="cv" type="button">
-        <span class="nav-idx" aria-hidden="true">04</span>
-        <span class="nav-label">CV</span>
-        <span class="nav-arrow" aria-hidden="true">→</span>
-      </button>
-      <button class="nav-link" data-target="contact" type="button">
-        <span class="nav-idx" aria-hidden="true">05</span>
-        <span class="nav-label">Contact</span>
-        <span class="nav-arrow" aria-hidden="true">→</span>
-      </button>
-    </nav>
+  <main id="main" tabindex="-1">
 
-    <div class="sidebar-footer">
-      <div class="meta-row">
-        <span class="meta-k">Writing</span>
-        <span class="meta-v meta-plain">Alarippu · launching Feb 2027</span>
-      </div>
-    </div>
-  </aside>
-
-
-  <main id="main" class="content" tabindex="-1">
-    <!-- HOME -->
+    <!-- ================= HOME ================= -->
     <section id="home" class="panel is-active" aria-labelledby="home-title">
-      <div class="home-hero">
-        <div class="home-copy">
-          <h1 id="home-title">Hi, I’m Daarika.</h1>
-          <p class="lede">
-            <strong>Third-year law student at VIT Chennai writing at the intersection of corporate law, intellectual property,
-            and cultural practice. Currently drafting contracts for a legal-tech startup, researching the body as property,
-            and preparing to publish essays at Alarippu.</strong>
+      <div class="band band-sand">
+        <div class="wrap hero">
+          <img class="hero-photo" src="assets/DaarikaPhoto.jpg" alt="Daarika Magesh portrait" />
+          <div class="hero-copy">
+            <p class="kicker">Hi, I’m Daarika</p>
+            <h1 id="home-title" class="display">Indian law, <em>read through</em> culture.</h1>
+            <p class="hero-label">Law student · VIT Chennai</p>
+            <svg class="star star-lg" aria-hidden="true"><use href="#star"/></svg>
+          </div>
+        </div>
+        <div class="wrap">
+          <p class="statement">
+            <strong>Third-year law student</strong> at VIT Chennai writing at the intersection of <strong>corporate law</strong>,
+            <strong>intellectual property</strong> and <strong>cultural practice</strong>. Currently drafting contracts for a
+            legal-tech startup, researching the body as property, and preparing to publish essays at Alarippu.
           </p>
         </div>
-        <img class="home-photo" src="assets/DaarikaPhoto.jpg" alt="Daarika Magesh portrait" />
       </div>
 
-      <div class="grid">
-        <div class="card">
-          <h2>Now</h2>
-          <ul>
-            <li><strong>Latest essay:</strong> <a href="#blog" data-goto="blog">Alarippu</a>, an essay publication on Indian law read through culture, launches February 2027.</li>
-            <li><strong>Research:</strong> <a href="#research" data-goto="research">The Devi Papers, Volume I: <em>The Body as Property</em></a>, forthcoming November 2027.</li>
-            <li><strong>Latest placement:</strong> Second Runner-Up, GLS Virtual Judgment Writing Competition (January 2026).</li>
-          </ul>
+      <div class="band band-paper">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="rule" aria-hidden="true"></span>
+            <h2><em>Right</em> Now</h2>
+          </div>
+          <div class="trio">
+            <div class="trio-item">
+              <div class="trio-title"><span class="num">1</span><span><em>Writing:</em> Alarippu</span></div>
+              <p>An essay publication on Indian law read through culture. Launches February 2027. <a href="#blog" data-goto="blog">Read more</a></p>
+            </div>
+            <div class="trio-item">
+              <div class="trio-title"><span class="num">2</span><span><em>Research:</em> The Devi Papers</span></div>
+              <p>Volume I, <em>The Body as Property</em>, forthcoming November 2027. <a href="#research" data-goto="research">Read more</a></p>
+            </div>
+            <div class="trio-item">
+              <div class="trio-title"><span class="num">3</span><span><em>Latest:</em> GLS Judgment Writing</span></div>
+              <p>Second Runner-Up, GLS Virtual Judgment Writing Competition, January 2026.</p>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <h2>Quick facts</h2>
-          <ul>
-            <li><strong>Education:</strong> B.A., LL.B. at VIT Chennai (2024–2029), CGPA 9.84/10</li>
-            <li><strong>Currently:</strong> Legal Operations Intern and Researcher, ADMRLS Pvt Ltd</li>
-            <li><strong>Practice exposure:</strong> IP (Surana &amp; Surana, Vaaimai), banking and labour litigation (Aiyar &amp; Dolia), Madras High Court</li>
-            <li><strong>Languages:</strong> English, Tamil (Advanced); French, Hindi (Intermediate)</li>
-          </ul>
+      </div>
+
+      <div class="band band-sand">
+        <div class="wrap two-col">
+          <h2 class="col-title">At a <em>glance</em></h2>
+          <div class="program">
+            <div class="program-row"><span class="program-k">Education</span><span class="program-v">B.A., LL.B., VIT Chennai (2024–2029) · CGPA 9.84/10</span></div>
+            <div class="program-row"><span class="program-k">Currently</span><span class="program-v">Legal Operations Intern and Researcher, ADMRLS Pvt Ltd</span></div>
+            <div class="program-row"><span class="program-k">Practice</span><span class="program-v">IP (Surana &amp; Surana, Vaaimai); banking and labour litigation (Aiyar &amp; Dolia); Madras High Court</span></div>
+            <div class="program-row"><span class="program-k">Languages</span><span class="program-v">English, Tamil (Advanced) · French, Hindi (Intermediate)</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- WRITING (panel id kept as "blog" so old links still work) -->
+    <!-- ================= WRITING (panel id kept as "blog" so old links still work) ================= -->
     <section id="blog" class="panel" aria-labelledby="blog-title">
-      <h1 id="blog-title">Writing</h1>
-      <p class="lede">
-        <strong>Alarippu</strong> is an essay publication on Indian law read through culture: classical arts, material objects,
-        prose style, performance. It launches on Substack in February 2027; essays will be archived here.
-      </p>
+      <div class="band band-paper">
+        <div class="wrap">
+          <div class="masthead-title">
+            <p class="masthead-tagline">An essay publication on Indian law read through culture</p>
+            <h1 id="blog-title" class="mega">Alarippu<svg class="star star-inline" aria-hidden="true"><use href="#star"/></svg></h1>
+          </div>
+          <p class="statement">
+            Classical arts, material objects, prose style, performance. <strong>Alarippu</strong> launches on Substack in
+            <strong>February 2027</strong>; every essay will be archived here.
+          </p>
+        </div>
+      </div>
 
       <!--
-        HOW TO ADD A PIECE: inside the right subsection card below, duplicate one tab <button class="blog-tab"> and one
+        HOW TO ADD A PIECE: inside the right subsection below, duplicate one tab <button class="toggle blog-tab"> and one
         <article class="post">. Give both a new matching id (e.g. tab-dispatch-2 / dispatch-2, data-post="dispatch-2").
         HOW TO REMOVE A PIECE: delete its tab button and its article.
-        SUBSTACK SUBSCRIBE EMBED: once the Substack handle exists, paste Substack's embed snippet into the .subscribe card at the bottom.
       -->
 
       <!-- Subsection 1: monthly long-form column -->
-      <div class="card post-group">
-        <div class="feature-head">
-          <h2>Case &amp; Couture</h2>
-          <span class="status">Monthly column · from Feb 2027</span>
+      <div class="band band-sand">
+        <div class="wrap post-group">
+          <div class="section-head">
+            <span class="rule" aria-hidden="true"></span>
+            <h2><em>Case &amp;</em> Couture</h2>
+          </div>
+          <p class="sub-meta">Monthly column · from February 2027</p>
+          <p class="sub-desc">Long-form essays reading Indian law through material and visual culture: the sari as the uniform of female advocacy, courthouses as colonial jurisprudence in stone, the semiotics of the lawyer’s robe.</p>
+          <div class="blog-tabs toggles" role="tablist" aria-label="Case &amp; Couture essays">
+            <button class="toggle blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="column-1" id="tab-column-1" data-post="column-1"><span class="toggle-idx">01</span>Forthcoming</button>
+          </div>
+          <article class="post is-active" id="column-1" role="tabpanel" aria-labelledby="tab-column-1">
+            <h3>The first column</h3>
+            <div class="post-meta">February 2027</div>
+            <p>The first Case &amp; Couture essay arrives in Alarippu’s launch month.</p>
+          </article>
         </div>
-        <p class="feature-sub">Long-form essays reading Indian law through material and visual culture: the sari as the uniform of female advocacy, courthouses as colonial jurisprudence in stone, the semiotics of the lawyer’s robe.</p>
-        <div class="blog-tabs" role="tablist" aria-label="Case &amp; Couture essays">
-          <span class="tab-glider" aria-hidden="true"></span>
-          <button class="blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="column-1" id="tab-column-1" data-post="column-1">
-            <span class="tab-dot" aria-hidden="true"></span>Forthcoming
-          </button>
-        </div>
-        <article class="post is-active" id="column-1" role="tabpanel" aria-labelledby="tab-column-1">
-          <h2>The first column</h2>
-          <div class="post-meta">February 2027</div>
-          <p>The first Case &amp; Couture essay arrives in Alarippu’s launch month.</p>
-        </article>
       </div>
 
       <!-- Subsection 2: shorter essays -->
-      <div class="card post-group">
-        <div class="feature-head">
-          <h2>Dispatches</h2>
-          <span class="status">Short essays</span>
+      <div class="band band-paper">
+        <div class="wrap post-group">
+          <div class="section-head">
+            <span class="rule" aria-hidden="true"></span>
+            <h2><em>The</em> Dispatches</h2>
+          </div>
+          <p class="sub-meta">Short essays</p>
+          <p class="sub-desc">Shorter, personal essays on practice, drafting, dance and culture.</p>
+          <div class="blog-tabs toggles" role="tablist" aria-label="Dispatches">
+            <button class="toggle blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="dispatch-1" id="tab-dispatch-1" data-post="dispatch-1"><span class="toggle-idx">01</span>Hey there!</button>
+          </div>
+          <article class="post is-active" id="dispatch-1" role="tabpanel" aria-labelledby="tab-dispatch-1">
+            <h3>Hey there!</h3>
+            <div class="post-meta">Feb 25, 2026</div>
+            <p>
+              Hey there! This space is a small space I've made for myself (yes, this entire website was handcrafted by me, with the help of Chat GPT, of course).
+              Blogs and more fun stuff coming. Stay tuned :)
+            </p>
+          </article>
         </div>
-        <p class="feature-sub">Shorter, personal essays on practice, drafting, dance and culture.</p>
-        <div class="blog-tabs" role="tablist" aria-label="Dispatches">
-          <span class="tab-glider" aria-hidden="true"></span>
-          <button class="blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="dispatch-1" id="tab-dispatch-1" data-post="dispatch-1">
-            <span class="tab-dot" aria-hidden="true"></span>Hey there!
-          </button>
-        </div>
-        <article class="post is-active" id="dispatch-1" role="tabpanel" aria-labelledby="tab-dispatch-1">
-          <h2>Hey there!</h2>
-          <div class="post-meta">Feb 25, 2026</div>
-          <p>
-            Hey there! This space is a small space I've made for myself (yes, this entire website was handcrafted by me, with the help of Chat GPT, of course).
-            Blogs and more fun stuff coming. Stay tuned :)
-          </p>
-        </article>
       </div>
 
       <!-- Subsection 3: research-in-progress notes -->
-      <div class="card post-group">
-        <div class="feature-head">
-          <h2>The Devi Papers: Working Notes</h2>
-          <span class="status">Research in progress</span>
+      <div class="band band-sand">
+        <div class="wrap post-group">
+          <div class="section-head">
+            <span class="rule" aria-hidden="true"></span>
+            <h2><em>The Devi Papers:</em> Working Notes</h2>
+          </div>
+          <p class="sub-meta">Research in progress</p>
+          <p class="sub-desc">Fragments, archive finds and updates from the research behind Volume I.</p>
+          <div class="blog-tabs toggles" role="tablist" aria-label="Devi Papers working notes">
+            <button class="toggle blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="note-1" id="tab-note-1" data-post="note-1"><span class="toggle-idx">01</span>Announcement</button>
+          </div>
+          <article class="post is-active" id="note-1" role="tabpanel" aria-labelledby="tab-note-1">
+            <h3>Volume I: The Body as Property</h3>
+            <div class="post-meta">Forthcoming November 2027</div>
+            <p>Working notes from Volume I will appear here as the research takes shape. See <a href="#research" data-goto="research">Research</a> for the project.</p>
+          </article>
         </div>
-        <p class="feature-sub">Fragments, archive finds and updates from the research behind Volume I.</p>
-        <div class="blog-tabs" role="tablist" aria-label="Devi Papers working notes">
-          <span class="tab-glider" aria-hidden="true"></span>
-          <button class="blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="note-1" id="tab-note-1" data-post="note-1">
-            <span class="tab-dot" aria-hidden="true"></span>Announcement
-          </button>
-        </div>
-        <article class="post is-active" id="note-1" role="tabpanel" aria-labelledby="tab-note-1">
-          <h2>Volume I: The Body as Property</h2>
-          <div class="post-meta">Forthcoming November 2027</div>
-          <p>Working notes from Volume I will appear here as the research takes shape. See <a href="#research" data-goto="research">Research</a> for the project.</p>
-        </article>
       </div>
 
-      <div class="card subscribe">
-        <h2>Subscribe to Alarippu</h2>
-        <p class="feature-sub">Essays on Indian law read through culture, about three a month from February 2027.</p>
-        <!-- Paste the Substack subscribe embed here once the publication is set up. -->
+      <div class="band band-ink">
+        <div class="wrap center">
+          <h2 class="script">Subscribe</h2>
+          <p class="ink-text">Essays on Indian law read through culture, about three a month from February 2027.</p>
+          <!-- Paste the Substack subscribe embed here once the publication is set up. -->
+        </div>
       </div>
     </section>
 
-    <!-- RESEARCH -->
+    <!-- ================= RESEARCH ================= -->
     <section id="research" class="panel" aria-labelledby="research-title">
-      <h1 id="research-title">Research</h1>
-      <p class="lede">Long-form research on Indian law, alongside the research I have done in practice and the work that has been recognised.</p>
-
-      <div class="card feature">
-        <div class="feature-head">
-          <h2>The Devi Papers</h2>
-          <span class="status">Forthcoming · Nov 2027</span>
-        </div>
-        <p class="feature-sub">An annual, solo-authored research publication on femininity, performance and Indian law. Each volume is released here as a PDF every November.</p>
-        <div class="timeline">
-          <div class="t-item">
-            <div class="t-when">Volume I · Nov 2027</div>
-            <div class="t-what">
-              <div class="t-title"><em>The Body as Property</em></div>
-              <div class="t-sub">Devadasi land rights, image and likeness rights in classical performance, and the legal history of the female performer.</div>
+      <div class="band band-sand">
+        <div class="wrap two-col">
+          <div>
+            <h1 id="research-title" class="display-md"><em>The</em> Devi Papers</h1>
+            <p class="sub-meta">Forthcoming · November 2027</p>
+          </div>
+          <div>
+            <span class="rule rule-full" aria-hidden="true"></span>
+            <p class="statement statement-tight">
+              An annual, solo-authored research publication on <strong>femininity</strong>, <strong>performance</strong> and
+              <strong>Indian law</strong>. Each volume is released here as a PDF every November.
+            </p>
+            <span class="rule rule-full" aria-hidden="true"></span>
+            <div class="work-item">
+              <h3><em>Volume I:</em> The Body as Property</h3>
+              <p>Devadasi land rights, image and likeness rights in classical performance, and the legal history of the female performer.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Research experience</h2>
-        <div class="timeline">
-          <div class="t-item">
-            <div class="t-when">Jul 2026 – present</div>
-            <div class="t-what">
-              <div class="t-title">ADMRLS Pvt Ltd</div>
-              <div class="t-sub">Leading legal-market research on AI adoption in Indian legal practice, including structured interviews with practising lawyers.</div>
-            </div>
+      <div class="band band-paper">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="rule" aria-hidden="true"></span>
+            <h2>Research <em>Experience</em></h2>
           </div>
-          <div class="t-item">
-            <div class="t-when">Jan 2025</div>
-            <div class="t-what">
-              <div class="t-title">Student Research Assistant · VIT</div>
-              <div class="t-sub">Under Dr. Tania Sebastian: multi-jurisdictional patent law research and trend mapping.</div>
+          <div class="work-grid">
+            <div class="work-item">
+              <h3><em>ADMRLS Pvt Ltd</em></h3>
+              <div class="work-when">Jul 2026 – present</div>
+              <p>Leading legal-market research on AI adoption in Indian legal practice, including structured interviews with practising lawyers.</p>
+            </div>
+            <div class="work-item">
+              <h3><em>Student Research Assistant,</em> VIT</h3>
+              <div class="work-when">Jan 2025</div>
+              <p>Under Dr. Tania Sebastian: multi-jurisdictional patent law research and trend mapping.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Published pieces &amp; placements</h2>
-        <div class="timeline">
-          <div class="t-item">
-            <div class="t-when">Jan 2026</div>
-            <div class="t-what">
-              <div class="t-title">GLS Virtual Judgment Writing Competition</div>
-              <div class="t-sub">Second Runner-Up.</div>
-            </div>
+      <div class="band band-sand">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="rule" aria-hidden="true"></span>
+            <h2>Published <em>&amp; Placements</em></h2>
           </div>
-          <div class="t-item">
-            <div class="t-when">2025</div>
-            <div class="t-what">
-              <div class="t-title">Nuremberg Moot Court Academy</div>
-              <div class="t-sub">Advanced to the Written Memoranda Round (team); international criminal law before a simulated ICC bench.</div>
+          <div class="work-grid">
+            <div class="work-item">
+              <h3><em>GLS Virtual Judgment Writing Competition</em></h3>
+              <div class="work-when">Jan 2026</div>
+              <p>Second Runner-Up.</p>
+            </div>
+            <div class="work-item">
+              <h3><em>Nuremberg Moot Court Academy</em></h3>
+              <div class="work-when">2025</div>
+              <p>Advanced to the Written Memoranda Round (team); international criminal law before a simulated ICC bench.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CV -->
+    <!-- ================= CV ================= -->
     <section id="cv" class="panel" aria-labelledby="cv-title">
-      <h1 id="cv-title">Curriculum Vitae</h1>
-
-      <div class="actions">
-        <a class="btn" href="assets/Daarika_Magesh_Resume.pdf" download>Download CV (PDF)</a>
-      </div>
-
-      <div class="card">
-        <h2>Education</h2>
-        <div class="timeline">
-          <div class="t-item">
-            <div class="t-when">Aug 2024 – Aug 2029</div>
-            <div class="t-what">
-              <div class="t-title">Vellore Institute of Technology (VIT), Chennai</div>
-              <div class="t-sub">B.A., LL.B. (pursuing) · CGPA 9.84/10</div>
-            </div>
+      <div class="band band-sand">
+        <div class="wrap">
+          <div class="cv-head">
+            <h1 id="cv-title" class="display-md">Curriculum <em>Vitae</em></h1>
+            <a class="btn-outline" href="assets/Daarika_Magesh_Resume.pdf" download>Download CV (PDF)</a>
           </div>
-          <div class="t-item">
-            <div class="t-when">May 2024</div>
-            <div class="t-what">
-              <div class="t-title">Chennai Public School (CPS)</div>
-              <div class="t-sub">AISSCE · 93%</div>
+
+          <div class="two-col two-col-top">
+            <h2 class="col-title"><em>My</em> Education</h2>
+            <div class="program">
+              <div class="program-row">
+                <span class="program-k">Aug 2024 – Aug 2029</span>
+                <span class="program-v"><span class="pv-title">Vellore Institute of Technology (VIT), Chennai</span>B.A., LL.B. (pursuing) · CGPA 9.84/10</span>
+              </div>
+              <div class="program-row">
+                <span class="program-k">May 2024</span>
+                <span class="program-v"><span class="pv-title">Chennai Public School (CPS)</span>AISSCE · 93%</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Experience</h2>
-        <div class="timeline">
-          <div class="t-item">
-            <div class="t-when">Jul 2026 – present</div>
-            <div class="t-what">
-              <div class="t-title">Legal Operations Intern and Researcher · ADMRLS Pvt Ltd</div>
-              <div class="t-sub">Sole in-house legal intern at a legal-tech startup</div>
-              <ul>
-                <li>Drafted the commercial contract stack (MSAs, MoUs, partnership agreements) under external counsel review, structuring indemnity, liability, IP and termination provisions under the Indian Contract Act, 1872 and the DPDP Act, 2023.</li>
-                <li>Led legal-market research on AI adoption in Indian legal practice, including structured interviews with practising lawyers.</li>
-                <li>Gave legal-domain input to the product roadmap for law-firm-facing AI models.</li>
-              </ul>
+      <div class="band band-paper">
+        <div class="wrap two-col two-col-top">
+          <h2 class="col-title"><em>Work</em> Experience</h2>
+          <div class="program">
+            <div class="program-row">
+              <span class="program-k">Jul 2026 – present</span>
+              <span class="program-v">
+                <span class="pv-title">Legal Operations Intern and Researcher · ADMRLS Pvt Ltd</span>
+                Sole in-house legal intern at a legal-tech startup.
+                <ul>
+                  <li>Drafted the commercial contract stack (MSAs, MoUs, partnership agreements) under external counsel review, structuring indemnity, liability, IP and termination provisions under the Indian Contract Act, 1872 and the DPDP Act, 2023.</li>
+                  <li>Led legal-market research on AI adoption in Indian legal practice, including structured interviews with practising lawyers.</li>
+                  <li>Gave legal-domain input to the product roadmap for law-firm-facing AI models.</li>
+                </ul>
+              </span>
             </div>
-          </div>
-
-          <div class="t-item">
-            <div class="t-when">Jun 2026</div>
-            <div class="t-what">
-              <div class="t-title">Intern · M/s Aiyar and Dolia Associates</div>
-              <div class="t-sub">Senior Counsel Adv. Jayesh B. Dolia · Madras High Court</div>
-              <ul>
-                <li>Banking and labour law: writ, insolvency, taxation and service law matters.</li>
-                <li>Drafted a counter affidavit, an MSME facilitation reply and private notices; tracked cause lists and briefed case bundles across SARFAESI, IBC and MSMED Act matters.</li>
-              </ul>
+            <div class="program-row">
+              <span class="program-k">Jun 2026</span>
+              <span class="program-v">
+                <span class="pv-title">Intern · M/s Aiyar and Dolia Associates</span>
+                Senior Counsel Adv. Jayesh B. Dolia · Madras High Court
+                <ul>
+                  <li>Banking and labour law: writ, insolvency, taxation and service law matters.</li>
+                  <li>Drafted a counter affidavit, an MSME facilitation reply and private notices; tracked cause lists and briefed case bundles across SARFAESI, IBC and MSMED Act matters.</li>
+                </ul>
+              </span>
             </div>
-          </div>
-
-          <div class="t-item">
-            <div class="t-when">May 2026</div>
-            <div class="t-what">
-              <div class="t-title">Intern · Surana and Surana International Attorneys</div>
-              <div class="t-sub">Patent and trademark practice</div>
-              <ul>
-                <li>Ran prior art searches, patent and design journal watches, and trademark clearance across 10+ global IP databases.</li>
-                <li>Drafted trademark opposition notices, a provisional specification and an FER reply under the Patents Act, 1970 and the Trade Marks Act, 1999.</li>
-              </ul>
+            <div class="program-row">
+              <span class="program-k">May 2026</span>
+              <span class="program-v">
+                <span class="pv-title">Intern · Surana and Surana International Attorneys</span>
+                Patent and trademark practice
+                <ul>
+                  <li>Ran prior art searches, patent and design journal watches, and trademark clearance across 10+ global IP databases.</li>
+                  <li>Drafted trademark opposition notices, a provisional specification and an FER reply under the Patents Act, 1970 and the Trade Marks Act, 1999.</li>
+                </ul>
+              </span>
             </div>
-          </div>
-
-          <div class="t-item">
-            <div class="t-when">Jan 2026</div>
-            <div class="t-what">
-              <div class="t-title">Legal Intern · Vaaimai Legal Firm (Remote)</div>
-              <div class="t-sub">Mentor: Adv. Sneha Karthick</div>
-              <ul>
-                <li>Supported trademark prosecution: searches, filings, IP research and drafting.</li>
-              </ul>
+            <div class="program-row">
+              <span class="program-k">Jan 2026</span>
+              <span class="program-v">
+                <span class="pv-title">Legal Intern · Vaaimai Legal Firm (Remote)</span>
+                Mentor: Adv. Sneha Karthick
+                <ul><li>Supported trademark prosecution: searches, filings, IP research and drafting.</li></ul>
+              </span>
             </div>
-          </div>
-
-          <div class="t-item">
-            <div class="t-when">Jun 2025</div>
-            <div class="t-what">
-              <div class="t-title">Intern · High Court of Judicature at Madras</div>
-              <div class="t-sub">Mentor: Adv. P. Kumaresan, Additional AG IV of Tamil Nadu</div>
-              <ul>
-                <li>Worked on writs, contempt petitions and land acquisition matters through court observation and case-bundle review.</li>
-              </ul>
+            <div class="program-row">
+              <span class="program-k">Jun 2025</span>
+              <span class="program-v">
+                <span class="pv-title">Intern · High Court of Judicature at Madras</span>
+                Mentor: Adv. P. Kumaresan, Additional AG IV of Tamil Nadu
+                <ul><li>Worked on writs, contempt petitions and land acquisition matters through court observation and case-bundle review.</li></ul>
+              </span>
             </div>
-          </div>
-
-          <div class="t-item">
-            <div class="t-when">Jan 2025</div>
-            <div class="t-what">
-              <div class="t-title">Student Research Assistant · VIT</div>
-              <div class="t-sub">Mentor: Dr. Tania Sebastian</div>
-              <ul>
-                <li>Conducted multi-jurisdictional research in patent law and trend mapping.</li>
-              </ul>
+            <div class="program-row">
+              <span class="program-k">Jan 2025</span>
+              <span class="program-v">
+                <span class="pv-title">Student Research Assistant · VIT</span>
+                Mentor: Dr. Tania Sebastian
+                <ul><li>Conducted multi-jurisdictional research in patent law and trend mapping.</li></ul>
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Moots &amp; Competitions</h2>
-        <ul>
-          <li><strong>GLS Virtual Judgment Writing Competition (2026):</strong> Second Runner-Up.</li>
-          <li><strong>Nuremberg Moot Court Academy (2025):</strong> Advanced to the Written Memoranda Round (team); international criminal law before a simulated ICC bench.</li>
-          <li><strong>VIT Intra Moot Court Competition (2025):</strong> 2nd speaker; 5th in the researcher’s test.</li>
-          <li><strong>World Scholars Cup, Doha (2024):</strong> Top 40 of 1,800; Tournament of Champions qualifier (top 20 teams); individual prizes in debating, creative writing and quizzing.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>Leadership &amp; Activities</h2>
-        <ul>
-          <li><strong>Program Representative, VIT (2025):</strong> Elected representative for the 2nd-year law batch.</li>
-          <li><strong>TEDx Youth Chennai (2024):</strong> Emcee, CPS Anna Nagar chapter.</li>
-          <li><strong>Cambridge English C1 Advanced (2023):</strong> Passed with merit.</li>
-        </ul>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <h2>Skills</h2>
-          <ul>
-            <li>Debating, public speaking, MUNs</li>
-            <li>Critical thinking, leadership</li>
-            <li>Microsoft Word, Excel</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h2>Languages</h2>
-          <ul>
-            <li>English (Advanced)</li>
-            <li>Tamil (Advanced)</li>
-            <li>French (Intermediate)</li>
-            <li>Hindi (Intermediate)</li>
-          </ul>
+      <div class="band band-sand">
+        <div class="wrap">
+          <div class="work-grid">
+            <div>
+              <h2 class="col-title"><em>Moots &amp;</em> Competitions</h2>
+              <div class="program">
+                <div class="program-row"><span class="program-k">2026</span><span class="program-v"><span class="pv-title">GLS Virtual Judgment Writing Competition</span>Second Runner-Up.</span></div>
+                <div class="program-row"><span class="program-k">2025</span><span class="program-v"><span class="pv-title">Nuremberg Moot Court Academy</span>Advanced to the Written Memoranda Round (team); international criminal law before a simulated ICC bench.</span></div>
+                <div class="program-row"><span class="program-k">2025</span><span class="program-v"><span class="pv-title">VIT Intra Moot Court Competition</span>2nd speaker; 5th in the researcher’s test.</span></div>
+                <div class="program-row"><span class="program-k">2024</span><span class="program-v"><span class="pv-title">World Scholars Cup, Doha</span>Top 40 of 1,800; Tournament of Champions qualifier (top 20 teams); individual prizes in debating, creative writing and quizzing.</span></div>
+              </div>
+            </div>
+            <div>
+              <h2 class="col-title"><em>Leadership &amp;</em> Activities</h2>
+              <div class="program">
+                <div class="program-row"><span class="program-k">2025</span><span class="program-v"><span class="pv-title">Program Representative, VIT</span>Elected representative for the 2nd-year law batch.</span></div>
+                <div class="program-row"><span class="program-k">2024</span><span class="program-v"><span class="pv-title">TEDx Youth Chennai</span>Emcee, CPS Anna Nagar chapter.</span></div>
+                <div class="program-row"><span class="program-k">2023</span><span class="program-v"><span class="pv-title">Cambridge English C1 Advanced</span>Passed with merit.</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Interests</h2>
-        <ul>
-          <li>Bharatanatyam (Grade 5, Annamalai University; Merit)</li>
-          <li>Western classical violin (Grade 1, Trinity College London; Distinction)</li>
-          <li>Multimedia content curation</li>
-        </ul>
+      <div class="band band-paper">
+        <div class="wrap trio trio-plain">
+          <div class="trio-item">
+            <h3>Skills</h3>
+            <p>Debating, public speaking, MUNs · Critical thinking, leadership · Microsoft Word, Excel</p>
+          </div>
+          <div class="trio-item">
+            <h3>Languages</h3>
+            <p>English (Advanced) · Tamil (Advanced) · French (Intermediate) · Hindi (Intermediate)</p>
+          </div>
+          <div class="trio-item">
+            <h3>Interests</h3>
+            <p>Bharatanatyam (Grade 5, Annamalai University; Merit) · Western classical violin (Grade 1, Trinity College London; Distinction) · Multimedia content curation</p>
+          </div>
+        </div>
       </div>
     </section>
 
-
-    <!-- CONTACT -->
+    <!-- ================= CONTACT ================= -->
     <section id="contact" class="panel" aria-labelledby="contact-title">
-      <h1 id="contact-title">Contact</h1>
-      <div class="card">
-        <ul class="contact-list">
-          <li><strong>Email:</strong> <a href="mailto:magesh.daarika@gmail.com">magesh.daarika@gmail.com</a></li>
-          <!-- <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin.com/in/YOUR-HANDLE</a></li> -->
-          <li><strong>Substack:</strong> Alarippu, launching February 2027</li>
-        </ul>
+      <div class="band band-ink band-tall">
+        <div class="wrap center">
+          <h1 id="contact-title" class="script">Contact</h1>
+          <div class="contact-row">
+            <a href="mailto:magesh.daarika@gmail.com">magesh.daarika@gmail.com</a>
+            <span>Alarippu on Substack · Feb 2027</span>
+            <!-- <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a> -->
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
-      <span>© <span id="year"></span> Daarika Magesh</span>
-      <span class="dot">·</span>
-      <span>Subscribe to Alarippu: essays on Indian law read through culture</span>
+      <div class="wrap footer-inner">
+        <div class="footer-lines">
+          <span><svg class="star" aria-hidden="true"><use href="#star"/></svg><a href="mailto:magesh.daarika@gmail.com">magesh.daarika@gmail.com</a></span>
+          <span><svg class="star" aria-hidden="true"><use href="#star"/></svg>© <span id="year"></span> Daarika Magesh</span>
+        </div>
+        <div class="logo logo-static" aria-hidden="true">
+          <span class="logo-1">Daarika</span>
+          <span class="logo-2">Magesh</span>
+        </div>
+      </div>
     </footer>
   </main>
 
