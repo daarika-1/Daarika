@@ -29,10 +29,8 @@ If you want the URL to be `https://<your-username>.github.io/`:
   - **Remove a piece:** delete its tab button and its article.
 - Replace `assets/Daarika_Magesh_Resume.pdf` with an updated resume when needed (its LaTeX source is `assets/Daarika_Magesh_Resume.tex`).
 
-## Theme colors
+## Theme
 
-The theme uses these approximations for screen display:
-- PANTONE 13-4401 TCX (Quiet Tide) → `#C0E3F0`
-- PANTONE 16-4023 TCX (Rain Washed) → `#8192AB`
-
-You can change them in `styles.css` under `:root`.
+- Colours live at the top of `styles.css` under `:root` (`--sand`, `--paper`, `--ink`, `--accent`).
+- Fonts are self-hosted in `assets/fonts` (Instrument Serif, DM Mono, Pinyon Script; SIL Open Font License).
+- Pages are stacked "bands" that alternate `band-sand` and `band-paper`; `band-ink` is the dark band.
