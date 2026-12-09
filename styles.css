@@ -271,3 +271,162 @@ p { margin: 0; }
   .hero { min-height: 0; }
   .hero-photo { max-height: none; width: 100%; }
 }
+
+/* ---------- Roses in shaped frames (arch, oval, round) + portrait frame ---------- */
+.shape { display: block; position: relative; pointer-events: none; }
+.shape img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shape::after {                       /* thin offset outline, echoing the portrait frame */
+  content: ""; position: absolute; inset: -8px; border: 1px solid var(--rule);
+}
+.shape-arch  { aspect-ratio: 310 / 460; }
+.shape-arch img, .shape-arch::after { border-radius: 999px 999px 0 0; }
+.shape-oval  { aspect-ratio: 300 / 320; }
+.shape-oval img, .shape-oval::after { border-radius: 50%; }
+.shape-round { aspect-ratio: 1; }
+.shape-round img, .shape-round::after { border-radius: 50%; }
+
+/* Portrait: thin offset frame, a round rose medallion over the lower corner */
+.hero-figure { position: relative; margin: 0; justify-self: center; }
+.hero-figure::before {
+  content: ""; position: absolute; inset: 14px -14px -14px 14px;
+  border: 1px solid var(--rule); z-index: 0;
+}
+.hero-figure .hero-photo { position: relative; z-index: 1; }
+.rose-hero { position: absolute; z-index: 2; width: 34%; right: -16%; bottom: -10%; }
+.rose-hero img { box-shadow: 0 0 0 6px var(--sand); }   /* sand ring lifts it off the photo */
+
+/* Left-column shapes (At a glance, The Devi Papers, Work Experience) */
+.col-aside { display: flex; flex-direction: column; }
+.rose-aside { width: min(220px, 60%); margin-top: 40px; margin-left: 8px; }
+.col-sticky { position: sticky; top: 90px; }
+
+/* Writing masthead: oval in the space beside ALARIPPU */
+.masthead-title { position: relative; }
+.rose-masthead { position: absolute; right: 8px; bottom: 18px; width: clamp(120px, 12vw, 170px); }
+.masthead-tagline { position: relative; z-index: 1; }
+@media (min-width: 861px) {
+  .masthead-tagline { margin-right: clamp(150px, 15vw, 210px); }
+}
+
+/* A star at the start of every section rule */
+.section-head .rule { position: relative; }
+.section-head .rule::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 11px; height: 11px; transform: translate(-2px, -50%);
+  background: var(--lavender);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 860px) {
+  .rose-aside, .rose-masthead { display: none; }
+  .col-sticky { position: static; }
+  .rose-hero { width: 30%; right: -4%; bottom: -6%; }
+  .hero-figure::before { inset: 10px -10px -10px 10px; }
+  .hero-figure { max-width: 420px; }
+}
+
+/* =========================================================
+   Type scale + alignment (one size per level, everything left-aligned)
+   ========================================================= */
+:root {
+  --t-display: clamp(44px, 5.2vw, 72px);   /* page titles */
+  --t-h2: clamp(32px, 3.2vw, 42px);        /* section titles */
+  --t-h3: clamp(21px, 1.9vw, 25px);        /* item titles */
+  --t-body: 14px;
+  --t-small: 11px;
+}
+
+/* Page titles share one size */
+.display, .display-md { font-size: var(--t-display); line-height: 1; }
+
+/* Section titles: title on the left, rule runs to the right */
+.section-head { flex-direction: row-reverse; justify-content: flex-end; margin-bottom: 28px; }
+.section-head h2, .col-title { font-size: var(--t-h2); line-height: 1.05; }
+.section-head h2 { text-align: left; }
+.section-head .rule::before { left: auto; right: 0; transform: translate(2px, -50%); }
+.section-head + .sub-meta { text-align: left; margin: -16px 0 18px; }
+.sub-desc { margin: 0 0 28px; }
+
+/* Item titles share one size */
+.trio-title, .work-item h3, .pv-title, .post h3, .trio-plain h3 { font-size: var(--t-h3); line-height: 1.2; }
+.trio-title { align-items: baseline; }
+.trio-title .num { font-size: 2em; line-height: 1; }
+
+/* Body + small text */
+.trio-item p, .work-item p, .program-v, .sub-desc, .post p, .ink-text { font-size: 13.5px; line-height: 1.7; }
+.statement { font-size: 16px; }
+.kicker, .sub-meta, .work-when, .post-meta, .hero-label { font-size: var(--t-small); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Program rows: small mono label on the left, lined up with the first line on the right */
+.program-row { align-items: baseline; }
+.program-k { font-family: var(--mono); font-size: var(--t-small); letter-spacing: 0.1em; text-transform: uppercase; color: var(--lav-ink); line-height: 1.6; }
+
+/* Home hero: text left-aligned, ornament behind it */
+.hero-copy { text-align: left; align-items: flex-start; }
+.hero-copy::before { inset: 50% auto auto 38%; }
+.hero-label { margin-top: 22px; }
+
+/* Writing masthead tagline sits left, above the title */
+.masthead-tagline { text-align: left; margin: 0 0 6px 0; max-width: 420px; font-size: 18px; }
+@media (min-width: 861px) { .masthead-tagline { margin-right: 0; } }
+
+/* =========================================================
+   Home: rectangular double-line frame around the first screen
+   ========================================================= */
+#home > .band:first-child { position: relative; }
+#home > .band:first-child::before,
+#home > .band:first-child::after {
+  content: ""; position: absolute; pointer-events: none; border: 1px solid var(--rule);
+}
+#home > .band:first-child::before { inset: 18px; }
+#home > .band:first-child::after { inset: 24px; border-color: rgba(31, 32, 30, 0.28); }
+#home > .band:first-child { padding-left: 24px; padding-right: 24px; }
+.hero-figure::before { display: none; }              /* the page frame replaces the photo's own frame */
+
+@media (max-width: 860px) {
+  #home > .band:first-child::before { inset: 10px; }
+  #home > .band:first-child::after { inset: 14px; }
+  #home > .band:first-child { padding-left: 10px; padding-right: 10px; }
+}
+
+/* First page = exactly one screen inside the frame */
+#home > .band:first-child {
+  min-height: calc(100svh - 65px);
+  display: flex; align-items: center;
+  padding-top: 56px; padding-bottom: 56px;
+}
+#home > .band:first-child > .wrap { width: 100%; }
+.hero { min-height: 0; }
+.hero-photo { max-height: calc(100svh - 65px - 140px); }
+.hero-bio { margin-top: 18px; font-size: 13.5px; line-height: 1.75; max-width: 520px; }
+.hero-copy { padding: 0; }
+@media (max-width: 860px) {
+  #home > .band:first-child { min-height: 0; padding-top: 40px; padding-bottom: 40px; }
+  .hero-photo { max-height: none; }
+}
+.hero-copy .star-lg { display: none; }
+.hero-copy::before { inset: 0 auto auto 30%; transform: translate(-50%, -18%); width: min(360px, 70%); opacity: 0.22; }
+
+/* =========================================================
+   Home: the rose painting as a rectangular border around the first screen
+   ========================================================= */
+#home > .band:first-child {
+  --frame: clamp(22px, 2.6vw, 38px);
+  background: url("assets/roses/rose-frame.jpg") center / cover no-repeat, var(--ink);
+}
+#home > .band:first-child::before {            /* sage panel inside the painted border */
+  inset: var(--frame); border: 0; background: var(--sand);
+  box-shadow: 0 0 0 1px rgba(31, 32, 30, 0.35);
+  z-index: 0;
+}
+#home > .band:first-child::after {             /* thin inner line */
+  inset: calc(var(--frame) + 8px); border: 1px solid var(--rule); z-index: 0;
+}
+#home > .band:first-child > .wrap { position: relative; z-index: 1; }
+#home > .band:first-child { padding-left: calc(var(--frame) + 12px); padding-right: calc(var(--frame) + 12px); padding-top: calc(var(--frame) + 36px); padding-bottom: calc(var(--frame) + 36px); }
+.hero-photo { max-height: calc(100svh - 65px - 2 * (var(--frame, 30px) + 36px) - 10px); }
+
+@media (max-width: 860px) {
+  #home > .band:first-child { --frame: 14px; }
+  #home > .band:first-child::after { inset: calc(var(--frame) + 6px); }
+}
