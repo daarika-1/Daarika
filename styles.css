@@ -272,28 +272,41 @@ p { margin: 0; }
   .hero-photo { max-height: none; width: 100%; }
 }
 
-/* ---------- Roses + frames for the open spaces ---------- */
-.rose { pointer-events: none; user-select: none; height: auto; }
-.rose-flip { transform: scaleX(-1); }
+/* ---------- Roses in shaped frames (arch, oval, round) + portrait frame ---------- */
+.shape { display: block; position: relative; pointer-events: none; }
+.shape img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shape::after {                       /* thin offset outline, echoing the portrait frame */
+  content: ""; position: absolute; inset: -8px; border: 1px solid var(--rule);
+}
+.shape-arch  { aspect-ratio: 310 / 460; }
+.shape-arch img, .shape-arch::after { border-radius: 999px 999px 0 0; }
+.shape-oval  { aspect-ratio: 300 / 320; }
+.shape-oval img, .shape-oval::after { border-radius: 50%; }
+.shape-round { aspect-ratio: 1; }
+.shape-round img, .shape-round::after { border-radius: 50%; }
 
-/* Portrait: thin offset frame, a spray of roses over the lower corner */
+/* Portrait: thin offset frame, a round rose medallion over the lower corner */
 .hero-figure { position: relative; margin: 0; justify-self: center; }
 .hero-figure::before {
   content: ""; position: absolute; inset: 14px -14px -14px 14px;
   border: 1px solid var(--rule); z-index: 0;
 }
 .hero-figure .hero-photo { position: relative; z-index: 1; }
-.rose-hero { position: absolute; z-index: 2; width: 46%; right: -22%; bottom: -12%; }
+.rose-hero { position: absolute; z-index: 2; width: 34%; right: -16%; bottom: -10%; }
+.rose-hero img { box-shadow: 0 0 0 6px var(--sand); }   /* sand ring lifts it off the photo */
 
-/* Left-column sprays (At a glance, The Devi Papers, Work Experience) */
+/* Left-column shapes (At a glance, The Devi Papers, Work Experience) */
 .col-aside { display: flex; flex-direction: column; }
-.rose-aside { width: min(300px, 80%); margin-top: 28px; opacity: 0.95; }
+.rose-aside { width: min(220px, 60%); margin-top: 40px; margin-left: 8px; }
 .col-sticky { position: sticky; top: 90px; }
 
-/* Writing masthead: spray in the space beside ALARIPPU */
+/* Writing masthead: oval in the space beside ALARIPPU */
 .masthead-title { position: relative; }
-.rose-masthead { position: absolute; right: 2%; bottom: 10px; width: clamp(140px, 17vw, 230px); }
+.rose-masthead { position: absolute; right: 8px; bottom: 18px; width: clamp(120px, 12vw, 170px); }
 .masthead-tagline { position: relative; z-index: 1; }
+@media (min-width: 861px) {
+  .masthead-tagline { margin-right: clamp(150px, 15vw, 210px); }
+}
 
 /* A star at the start of every section rule */
 .section-head .rule { position: relative; }
@@ -307,11 +320,7 @@ p { margin: 0; }
 @media (max-width: 860px) {
   .rose-aside, .rose-masthead { display: none; }
   .col-sticky { position: static; }
-  .rose-hero { width: 38%; right: -6%; bottom: -8%; }
+  .rose-hero { width: 30%; right: -4%; bottom: -6%; }
   .hero-figure::before { inset: 10px -10px -10px 10px; }
   .hero-figure { max-width: 420px; }
-}
-.rose-masthead { right: 0; bottom: 6px; width: clamp(130px, 14vw, 190px); }
-@media (min-width: 861px) {
-  .masthead-tagline { margin-right: clamp(150px, 16vw, 220px); }
 }
