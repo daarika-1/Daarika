@@ -254,3 +254,20 @@ p { margin: 0; }
 .kicker { color: #7f5a60; }
 .toggle.is-active { border-bottom-color: var(--accent); }
 .trio-title .num { color: var(--ink-3); }
+
+/* ---------- Laptop fit: the home hero fills one screen, photo uncropped ---------- */
+#home > .band:first-child { padding-top: clamp(28px, 4vh, 48px); }
+.hero { min-height: calc(100svh - 65px - 2 * clamp(28px, 4vh, 48px)); }
+.hero-photo {
+  aspect-ratio: auto;
+  width: auto; height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 65px - 2 * clamp(28px, 4vh, 48px));
+  object-fit: contain;
+  justify-self: center;
+}
+.display { font-size: clamp(40px, min(6.2vw, 9vh), 86px); }
+@media (max-width: 860px) {
+  .hero { min-height: 0; }
+  .hero-photo { max-height: none; width: 100%; }
+}
