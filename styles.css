@@ -519,3 +519,11 @@ p { margin: 0; }
   .side-rose { width: 50%; }
 }
 .feed-empty { padding: 28px 0; font-size: 13.5px; color: var(--ink-2); }
+
+/* ---------- Subscribe: full-width black band at the foot of Writing ---------- */
+.subscribe-band { padding: clamp(56px, 7vw, 88px) 0; }
+.subscribe-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.subscribe-band .script { color: var(--pale-pink); font-size: clamp(56px, 7vw, 84px); }
+.subscribe-band .ink-text { margin: 6px auto 22px; }
+.btn-pink { border-color: var(--pale-pink); color: var(--pale-pink); }
+.btn-pink:hover { background: var(--pale-pink); color: var(--ink); }
