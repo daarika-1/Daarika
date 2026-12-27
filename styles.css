@@ -412,7 +412,7 @@ p { margin: 0; }
    ========================================================= */
 #home > .band:first-child {
   --frame: clamp(22px, 2.6vw, 38px);
-  background: url("assets/roses/rose-frame.jpg") center / cover no-repeat, var(--ink);
+  background: url("assets/roses/rose-frame.jpg?v=2") center / cover no-repeat, var(--ink);
 }
 #home > .band:first-child::before {            /* sage panel inside the painted border */
   inset: var(--frame); border: 0; background: var(--sand);
@@ -430,3 +430,92 @@ p { margin: 0; }
   #home > .band:first-child { --frame: 14px; }
   #home > .band:first-child::after { inset: calc(var(--frame) + 6px); }
 }
+
+/* ================= Blogger-style Writing feed ================= */
+.blog-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.feed-bar { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 8px; }
+.feed-showing { font-size: var(--t-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--lav-ink); }
+.entry { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.entry-title { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; }
+.entry-title a { text-decoration: none; }
+.entry-title a:hover { color: var(--accent); }
+.entry-meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 10px 0 14px; font-size: var(--t-small); letter-spacing: 0.1em; text-transform: uppercase; color: var(--lav-ink); }
+.entry-label { border: 1px solid rgba(92, 85, 119, 0.5); border-radius: 999px; padding: 2px 10px; letter-spacing: 0.06em; }
+.entry-body p { font-size: 14px; line-height: 1.8; color: var(--ink-2); margin-top: 12px; max-width: 68ch; }
+.entry-body p:first-child { margin-top: 0; }
+.entry:not(.is-open) .entry-body p:not(:first-child) { display: none; }   /* feed shows the opening paragraph */
+.read-more { margin-top: 14px; padding: 0; }
+.entry.is-open .read-more { display: none; }
+.feed.is-reading .entry { border-bottom: 0; }
+.post-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 8px; }
+.post-nav-pair { display: flex; gap: 22px; }
+
+.blog-side { position: sticky; top: 90px; display: grid; gap: 28px; }
+.side-block h4 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.side-about { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; }
+.side-about img { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; }
+.side-about p, .side-sub p { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.side-labels, .side-archive, .side-archive ul { list-style: none; margin: 0; padding: 0; }
+.side-labels li, .side-archive ul li { margin: 4px 0; }
+.side-labels button, .side-archive button { background: none; border: 0; padding: 0; font-family: var(--mono); font-size: 13px; color: var(--ink); cursor: pointer; text-align: left; }
+.side-labels button:hover, .side-archive button:hover { color: var(--accent); }
+.side-labels span { color: var(--lav-ink); }
+.arch-year { display: block; font-family: var(--serif); font-size: 18px; margin-top: 6px; }
+.side-archive ul { padding-left: 14px; }
+.side-sub .btn-outline { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .blog-layout { grid-template-columns: 1fr; }
+  .blog-side { position: static; }
+}
+.feed [hidden] { display: none !important; }
+
+/* ---------- Writing feed: rose border + black and pink accents ---------- */
+:root { --pink: #7f5a60; --pink-soft: rgba(196, 156, 160, 0.38); --pale-pink: #e6d2d2; }
+
+/* the rose painting as a rectangular border, as on the home page */
+.rose-framed { position: relative; --frame: clamp(18px, 2.2vw, 32px);
+  background: url("assets/roses/rose-frame.jpg?v=2") center / cover no-repeat, var(--ink);
+  padding-left: calc(var(--frame) + 12px); padding-right: calc(var(--frame) + 12px);
+  padding-top: calc(var(--frame) + 40px); padding-bottom: calc(var(--frame) + 40px); }
+.rose-framed::before { content: ""; position: absolute; inset: var(--frame); background: var(--sand);
+  box-shadow: 0 0 0 1px rgba(31, 32, 30, 0.35); pointer-events: none; }
+.rose-framed::after { content: ""; position: absolute; inset: calc(var(--frame) + 8px); border: 1px solid var(--rule); pointer-events: none; }
+.rose-framed > .wrap { position: relative; z-index: 1; }
+
+/* black: strong rules and titles */
+.feed-bar { border-bottom: 2px solid var(--ink); }
+.feed-showing { color: var(--ink); }
+.entry-title, .entry-title a { color: var(--ink); }
+.entry-title a:hover { color: var(--pink); }
+.side-block h4 { border-bottom: 2px solid var(--ink); }
+
+/* pink: labels, read more, star dividers */
+.entry-label { background: var(--pink-soft); border-color: var(--pink); color: var(--ink); }
+.read-more { color: var(--pink); border-bottom: 1px solid var(--pink); padding-bottom: 2px; }
+.read-more:hover { color: var(--ink); border-color: var(--ink); }
+.side-labels span, .entry-date { color: var(--pink); }
+.entry { position: relative; }
+.entry::after {
+  content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; transform: translateX(-50%);
+  background: var(--pink); box-shadow: 0 0 0 8px var(--sand);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.feed.is-reading .entry::after { display: none; }
+.post-nav { border-top: 2px solid var(--ink); }
+.post-nav .toggle { color: var(--pink); }
+
+/* sidebar: rose arch, black subscribe block with pink script */
+.side-about img { box-shadow: 0 0 0 2px var(--sand), 0 0 0 3px var(--pink); }
+.side-rose { width: 62%; justify-self: center; margin: 6px 0 4px; }
+.side-sub { background: var(--ink); padding: 22px 20px 24px; text-align: center; }
+.side-sub h4 { font-family: var(--script); font-size: 40px; color: var(--pale-pink); border-bottom: 0; margin-bottom: 4px; padding: 0; }
+.side-sub p { color: #c9c3d6; }
+.side-sub .btn-outline { border-color: var(--pale-pink); color: var(--pale-pink); }
+
+@media (max-width: 860px) {
+  .rose-framed { --frame: 12px; }
+  .side-rose { width: 50%; }
+}
+.feed-empty { padding: 28px 0; font-size: 13.5px; color: var(--ink-2); }
