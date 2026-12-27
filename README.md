@@ -24,8 +24,8 @@ If you want the URL to be `https://<your-username>.github.io/`:
 ## Edit content
 
 - Update text in `index.html`.
-- **Writing** (panel id `blog`) is a blog feed: posts newest first, with labels (Case & Couture, Dispatches, Working Notes), an archive and a sidebar.
-  - **Add a piece:** copy the commented template at the top of the feed, paste it above the newest post, uncomment it, and set its `id`, `data-date` (YYYY-MM-DD), `data-label` (`couture`, `dispatches` or `notes`), label name, title and paragraphs. The archive and label counts update themselves (`blog.js`).
+- **Writing** (panel id `blog`) is a blog feed: posts newest first, with labels (Case & Couture, Dispatches), an archive and a sidebar.
+  - **Add a piece:** copy the commented template at the top of the feed, paste it above the newest post, uncomment it, and set its `id`, `data-date` (YYYY-MM-DD), `data-label` (`couture` or `dispatches`), label name, title and paragraphs. The archive and label counts update themselves (`blog.js`).
   - **Remove a piece:** delete its `<article class="entry">` block.
 - Replace `assets/Daarika_Magesh_Resume.pdf` with an updated resume when needed.
 
