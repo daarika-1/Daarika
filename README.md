@@ -24,9 +24,9 @@ If you want the URL to be `https://<your-username>.github.io/`:
 ## Edit content
 
 - Update text in `index.html`.
-- **Writing** (panel id `blog`) has three subsections, each a `<div class="post-group">`: Case & Couture, Dispatches, and The Devi Papers: Working Notes.
-  - **Add a piece:** inside the right subsection, duplicate one `<button class="blog-tab">` and one `<article class="post">`, and give both a new matching id (`data-post`, `aria-controls`, `id`).
-  - **Remove a piece:** delete its tab button and its article.
+- **Writing** (panel id `blog`) is a blog feed: posts newest first, with labels (Case & Couture, Dispatches, Working Notes), an archive and a sidebar.
+  - **Add a piece:** copy the commented template at the top of the feed, paste it above the newest post, uncomment it, and set its `id`, `data-date` (YYYY-MM-DD), `data-label` (`couture`, `dispatches` or `notes`), label name, title and paragraphs. The archive and label counts update themselves (`blog.js`).
+  - **Remove a piece:** delete its `<article class="entry">` block.
 - Replace `assets/Daarika_Magesh_Resume.pdf` with an updated resume when needed.
 
 ## Theme

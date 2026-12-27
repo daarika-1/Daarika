@@ -7,7 +7,7 @@
   <title>Daarika Magesh</title>
   <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=2026-12-09-b" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-27-blog" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,7 +94,7 @@
       </div>
     </section>
 
-    <!-- ================= WRITING (panel id kept as "blog" so old links still work) ================= -->
+    <!-- ================= WRITING (blog feed; panel id kept as "blog" so old links still work) ================= -->
     <section id="blog" class="panel" aria-labelledby="blog-title">
       <div class="band band-paper">
         <div class="wrap">
@@ -110,80 +110,77 @@
         </div>
       </div>
 
-      <!--
-        HOW TO ADD A PIECE: inside the right subsection below, duplicate one tab <button class="toggle blog-tab"> and one
-        <article class="post">. Give both a new matching id (e.g. tab-dispatch-2 / dispatch-2, data-post="dispatch-2").
-        HOW TO REMOVE A PIECE: delete its tab button and its article.
-      -->
+      <div class="band band-sand rose-framed">
+        <div class="wrap blog-layout">
+          <div class="feed">
+            <div class="feed-bar">
+              <span class="feed-showing">All posts</span>
+              <button class="toggle feed-clear" type="button" hidden>Show all</button>
+            </div>
 
-      <!-- Subsection 1: monthly long-form column -->
-      <div class="band band-sand">
-        <div class="wrap post-group">
-          <div class="section-head">
-            <span class="rule" aria-hidden="true"></span>
-            <h2><em>Case &amp;</em> Couture</h2>
-          </div>
-          <p class="sub-meta">Monthly column · from February 2027</p>
-          <p class="sub-desc">Long-form essays reading Indian law through material and visual culture: the sari as the uniform of female advocacy, courthouses as colonial jurisprudence in stone, the semiotics of the lawyer’s robe.</p>
-          <div class="blog-tabs toggles" role="tablist" aria-label="Case &amp; Couture essays">
-            <button class="toggle blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="column-1" id="tab-column-1" data-post="column-1"><span class="toggle-idx">01</span>Forthcoming</button>
-          </div>
-          <article class="post is-active" id="column-1" role="tabpanel" aria-labelledby="tab-column-1">
-            <h3>The first column</h3>
-            <div class="post-meta">February 2027</div>
-            <p>The first Case &amp; Couture essay arrives in Alarippu’s launch month.</p>
-          </article>
-        </div>
-      </div>
+            <!--
+              HOW TO ADD A PIECE: copy the template below, paste it right under this comment (newest posts go first),
+              remove the <!- - and - -> around it, and change:
+                id          a short unique name, e.g. dispatch-cause-list
+                data-date   the publish date as YYYY-MM-DD
+                data-label  couture  /  dispatches  /  notes
+                the label name, the title (twice: in href="#..." use the same id), and the paragraphs.
+              The feed shows the first paragraph; "Read more" opens the whole piece.
+              The archive and label counts update themselves.
+              HOW TO REMOVE A PIECE: delete its whole <article class="entry"> ... </article> block.
 
-      <!-- Subsection 2: shorter essays -->
-      <div class="band band-paper">
-        <div class="wrap post-group">
-          <div class="section-head">
-            <span class="rule" aria-hidden="true"></span>
-            <h2><em>The</em> Dispatches</h2>
-          </div>
-          <p class="sub-meta">Short essays</p>
-          <p class="sub-desc">Shorter, personal essays on practice, drafting, dance and culture.</p>
-          <div class="blog-tabs toggles" role="tablist" aria-label="Dispatches">
-            <button class="toggle blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="dispatch-1" id="tab-dispatch-1" data-post="dispatch-1"><span class="toggle-idx">01</span>Hey there!</button>
-          </div>
-          <article class="post is-active" id="dispatch-1" role="tabpanel" aria-labelledby="tab-dispatch-1">
-            <h3>Hey there!</h3>
-            <div class="post-meta">Feb 25, 2026</div>
-            <p>
-              Hey there! This space is a small space I've made for myself (yes, this entire website was handcrafted by me, with the help of Chat GPT, of course).
-              Blogs and more fun stuff coming. Stay tuned :)
-            </p>
-          </article>
-        </div>
-      </div>
+            <article class="entry" id="your-id-here" data-label="dispatches" data-date="2027-02-01">
+              <h3 class="entry-title"><a href="#your-id-here">Title of the piece</a></h3>
+              <div class="entry-meta"><span class="entry-date"></span><span class="entry-label">Dispatches</span></div>
+              <div class="entry-body">
+                <p>Opening paragraph (this is what shows in the feed).</p>
+                <p>Next paragraph.</p>
+              </div>
+            </article>
+            -->
 
-      <!-- Subsection 3: research-in-progress notes -->
-      <div class="band band-sand">
-        <div class="wrap post-group">
-          <div class="section-head">
-            <span class="rule" aria-hidden="true"></span>
-            <h2><em>The Devi Papers:</em> Working Notes</h2>
-          </div>
-          <p class="sub-meta">Research in progress</p>
-          <p class="sub-desc">Fragments, archive finds and updates from the research behind Volume I.</p>
-          <div class="blog-tabs toggles" role="tablist" aria-label="Devi Papers working notes">
-            <button class="toggle blog-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="note-1" id="tab-note-1" data-post="note-1"><span class="toggle-idx">01</span>Announcement</button>
-          </div>
-          <article class="post is-active" id="note-1" role="tabpanel" aria-labelledby="tab-note-1">
-            <h3>Volume I: The Body as Property</h3>
-            <div class="post-meta">Forthcoming November 2027</div>
-            <p>Working notes from Volume I will appear here as the research takes shape. See <a href="#research" data-goto="research">Research</a> for the project.</p>
-          </article>
-        </div>
-      </div>
+            <article class="entry" id="dispatch-hey-there" data-label="dispatches" data-date="2026-02-25">
+              <h3 class="entry-title"><a href="#dispatch-hey-there">Hey there!</a></h3>
+              <div class="entry-meta"><span class="entry-date"></span><span class="entry-label">Dispatches</span></div>
+              <div class="entry-body">
+                <p>Hey there! This space is a small space I've made for myself (yes, this entire website was handcrafted by me, with the help of Chat GPT, of course). Blogs and more fun stuff coming. Stay tuned :)</p>
+              </div>
+            </article>
 
-      <div class="band band-ink">
-        <div class="wrap center">
-          <h2 class="script">Subscribe</h2>
-          <p class="ink-text">Essays on Indian law read through culture, about three a month from February 2027.</p>
-          <!-- Paste the Substack subscribe embed here once the publication is set up. -->
+            <nav class="post-nav" hidden>
+              <button class="toggle nav-back" type="button">&larr; All posts</button>
+              <span class="post-nav-pair">
+                <button class="toggle nav-newer" type="button">Newer post</button>
+                <button class="toggle nav-older" type="button">Older post</button>
+              </span>
+            </nav>
+          </div>
+
+          <aside class="blog-side" aria-label="About and archive">
+            <div class="side-block side-about">
+              <img src="assets/DaarikaPhoto.jpg" alt="Daarika Magesh" />
+              <p><strong>Daarika Magesh</strong> writes Alarippu, essays on Indian law read through art and culture.</p>
+            </div>
+            <div class="side-block">
+              <h4>Labels</h4>
+              <ul class="side-labels">
+                <li><button type="button" data-filter="couture">Case &amp; Couture <span></span></button></li>
+                <li><button type="button" data-filter="dispatches">Dispatches <span></span></button></li>
+                <li><button type="button" data-filter="notes">Working Notes <span></span></button></li>
+              </ul>
+            </div>
+            <div class="side-block">
+              <h4>Archive</h4>
+              <ul class="side-archive"></ul>
+            </div>
+            <span class="shape shape-arch side-rose" aria-hidden="true"><img src="assets/roses/rose-arch.jpg" alt="" /></span>
+            <div class="side-block side-sub">
+              <h4>Subscribe</h4>
+              <p>New essays by email, about three a month from February 2027.</p>
+              <!-- When the Substack is live, replace this span with: <a class="btn-outline" href="https://YOUR-HANDLE.substack.com">Subscribe on Substack</a> -->
+              <span class="btn-outline">Subscribe on Substack</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -417,6 +414,7 @@
     </footer>
   </main>
 
-  <script src="script.js?v=2026-12-09-b"></script>
+  <script src="blog.js?v=2026-12-27-blog"></script>
+  <script src="script.js?v=2026-12-27-blog"></script>
 </body>
 </html>
